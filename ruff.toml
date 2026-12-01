@@ -1,0 +1,8 @@
+target-version = "py312"
+line-length = 120
+
+[lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+# Long lines are kept on purpose (entity descriptions read best on one line);
+# nested ifs and explicit try/except are kept where they read more clearly.
+ignore = ["E501", "SIM102", "SIM105"]

@@ -1,0 +1,182 @@
+{
+  "title": "Klimosz Cloud",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Klimosz Cloud",
+        "description": "Pripojenie cez cloud Klimosz. Použi účet s jedným kotlom.",
+        "data": {
+          "username": "Prihlasovacie meno",
+          "password": "Heslo",
+          "scan_interval": "Interval aktualizácie (sekundy)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Obnovenie prihlásenia",
+        "data": {
+          "username": "Prihlasovacie meno",
+          "password": "Heslo"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Prihlásenie bolo odmietnuté.",
+      "cannot_connect": "Údaje sa nepodarilo načítať: {reason}",
+      "unknown": "Neočakávaná chyba: {reason}"
+    },
+    "abort": {
+      "already_configured": "Zariadenie je už nastavené.",
+      "reauth_successful": "Prihlásenie obnovené.",
+      "unique_id_mismatch": "Tento účet sprístupnil iný kotol.",
+      "single_instance_allowed": "Podporované je jedno nastavenie integrácie."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Interval aktualizácie (sekundy)",
+          "outside_offset": "Korekcia vonkajšej teploty"
+        },
+        "data_description": {
+          "outside_offset": "Pripočíta sa k vonkajšiemu snímaču kotla iba v Home Assistante; kotol používa svoju hodnotu."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "boiler_temperature": {
+        "name": "Teplota kotla"
+      },
+      "boiler_target": {
+        "name": "Požadovaná teplota kotla"
+      },
+      "dhw_temperature": {
+        "name": "Teplota TÚV"
+      },
+      "dhw_target": {
+        "name": "Požadovaná teplota TÚV"
+      },
+      "outside_temperature": {
+        "name": "Vonkajšia teplota"
+      },
+      "return_temperature": {
+        "name": "Teplota spiatočky"
+      },
+      "feeder_temperature": {
+        "name": "Teplota podávača"
+      },
+      "flue_temperature": {
+        "name": "Teplota spalín"
+      },
+      "co1_temperature": {
+        "name": "Teplota okruhu CO1"
+      },
+      "co1_target": {
+        "name": "Požadovaná teplota CO1"
+      },
+      "co2_temperature": {
+        "name": "Teplota okruhu CO2"
+      },
+      "co2_target": {
+        "name": "Požadovaná teplota CO2"
+      },
+      "burner_state": {
+        "name": "Stav horáka",
+        "state": {
+          "off": "Vypnutý",
+          "starting": "Zapaľovanie",
+          "stabilizing": "Stabilizácia",
+          "work": "Horenie",
+          "support": "Útlm",
+          "economy": "Úsporný režim",
+          "stopping": "Vyhasínanie",
+          "unknown": "Neznámy"
+        }
+      },
+      "operating_mode": {
+        "name": "Prevádzkový režim",
+        "state": {
+          "summer": "Leto",
+          "autumn": "Jeseň",
+          "winter": "Zima",
+          "winter_dhw": "Zima a TÚV",
+          "winter_dhw_schedule": "Zima a časovaná TÚV",
+          "auto": "Automatika",
+          "unknown": "Neznámy"
+        }
+      },
+      "fan_output": {
+        "name": "Výkon ventilátora"
+      },
+      "feeder_on_time": {
+        "name": "Čas zapnutia podávača"
+      },
+      "feeder_pause_time": {
+        "name": "Čas prestávky podávača"
+      },
+      "fuel_counter": {
+        "name": "Údaj paliva"
+      },
+      "error_bits": {
+        "name": "Chybový kód"
+      },
+      "controller_version": {
+        "name": "Verzia regulátora"
+      },
+      "updated_at": {
+        "name": "Posledné načítanie"
+      },
+      "heater_cycles": {
+        "name": "Heater on/off cycles"
+      },
+      "heater_work_time": {
+        "name": "Heater work time"
+      },
+      "burner_work_time": {
+        "name": "Burner work time"
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Spojenie s regulátorom"
+      },
+      "alarm": {
+        "name": "Alarm"
+      }
+    },
+    "switch": {
+      "burner_enabled": {
+        "name": "Povolenie horáka"
+      }
+    },
+    "number": {
+      "co1_setpoint": {
+        "name": "Temp. setpoint circuit 1"
+      },
+      "dhw_setpoint": {
+        "name": "DHW temp. setpoint"
+      },
+      "co1_curve": {
+        "name": "Weather curve number: circuit 1"
+      },
+      "co1_shift": {
+        "name": "Shift circuit 1"
+      }
+    },
+    "select": {
+      "heating_mode": {
+        "name": "Heating mode: winter/summer",
+        "state": {
+          "summer": "SUMMER",
+          "autumn": "AUTUMN",
+          "winter": "WINTER",
+          "winter_dhw": "WINTER, DHW prio.",
+          "winter_dhw_schedule": "WINTER, DHW prio. timed",
+          "auto": "AUTO"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,276 @@
+# Klimosz Cloud – extended boiler view: integration + smart plug + season costs
+#
+# Insert: dashboard → ✏ edit → add view → ⋮ → Edit in YAML → replace everything.
+# Requirements (see extended_helpers.md):
+#   - everything from dashboard_basic.yaml
+#   - a smart plug that measures the boiler's power and energy
+#   - helpers: sensor.boiler_energy_season, input_number.pellet_price,
+#     input_number.electricity_price, sensor.pellet_cost_season,
+#     sensor.electricity_cost_season, sensor.heating_cost_season
+# Replace sensor.boiler_plug_power with your plug's power sensor.
+# If your Klimosz entity IDs differ (e.g. an area prefix), search and replace "klimosz_".
+type: sections
+path: boiler
+title: Boiler
+icon: mdi:heat-wave
+max_columns: 3
+sections:
+  # Full-width header. A section (not the view header, which is limited to 700 px).
+  # HTML table, because Home Assistant strips CSS float in markdown cards.
+  - type: grid
+    column_span: 3
+    cards:
+      # Desktop: picture left, summary right
+      - type: markdown
+        grid_options:
+          columns: full
+        visibility:
+          - condition: screen
+            media_query: "(min-width: 768px)"
+        content: |
+          <table width="100%"><tr>
+          <td valign="top" width="300"><img src="/local/klimosz/boiler.svg" width="300"></td>
+          <td valign="top">
+          <h1>Klimosz RT16-Pelet</h1>
+          <p><b>Pellet burner</b> · controller V{{ states('sensor.klimosz_controller_version') }} · i-Klimosz cloud</p>
+          <table width="100%">
+          <tr><td>🔥 Burner</td><td><b>{{ state_translated('sensor.klimosz_burner_state') }}</b></td></tr>
+          <tr><td>❄️ Mode</td><td>{{ state_translated('select.klimosz_heating_mode_winter_summer') }}</td></tr>
+          <tr><td>🌡️ Boiler</td><td>{{ states('sensor.klimosz_boiler_temperature') }} °C (setpoint {{ states('sensor.klimosz_boiler_target_temperature') }} °C)</td></tr>
+          <tr><td>🏠 Circuit 1</td><td>{{ states('sensor.klimosz_co1_temperature') }} °C (setpoint {{ states('number.klimosz_temp_setpoint_circuit_1') }} °C)</td></tr>
+          <tr><td>🚿 DHW</td><td>{{ states('sensor.klimosz_dhw_temperature') }} °C (setpoint {{ states('number.klimosz_dhw_temp_setpoint') }} °C)</td></tr>
+          <tr><td>🌤️ Outside</td><td>{{ states('sensor.klimosz_outside_temperature') }} °C</td></tr>
+          <tr><td>🪵 Season</td><td>{{ states('sensor.klimosz_fuel_counter') }} kg pellets · {{ '%.2f' | format(states('sensor.boiler_energy_season') | float(0)) }} kWh</td></tr>
+          <tr><td>💶 Cost</td><td>{{ states('sensor.heating_cost_season') }} € this season</td></tr>
+          </table>
+          </td></tr></table>
+      # Phone: picture on top, summary below
+      - type: markdown
+        grid_options:
+          columns: full
+        visibility:
+          - condition: screen
+            media_query: "(max-width: 767px)"
+        content: |
+          <img src="/local/klimosz/boiler.svg" width="100%">
+
+          <h2>Klimosz RT16-Pelet</h2>
+          <p><b>Pellet burner</b> · V{{ states('sensor.klimosz_controller_version') }} · i-Klimosz cloud</p>
+          <table width="100%">
+          <tr><td>🔥 Burner</td><td><b>{{ state_translated('sensor.klimosz_burner_state') }}</b></td></tr>
+          <tr><td>❄️ Mode</td><td>{{ state_translated('select.klimosz_heating_mode_winter_summer') }}</td></tr>
+          <tr><td>🌡️ Boiler</td><td>{{ states('sensor.klimosz_boiler_temperature') }} °C (setpoint {{ states('sensor.klimosz_boiler_target_temperature') }} °C)</td></tr>
+          <tr><td>🏠 Circuit 1</td><td>{{ states('sensor.klimosz_co1_temperature') }} °C (setpoint {{ states('number.klimosz_temp_setpoint_circuit_1') }} °C)</td></tr>
+          <tr><td>🚿 DHW</td><td>{{ states('sensor.klimosz_dhw_temperature') }} °C (setpoint {{ states('number.klimosz_dhw_temp_setpoint') }} °C)</td></tr>
+          <tr><td>🌤️ Outside</td><td>{{ states('sensor.klimosz_outside_temperature') }} °C</td></tr>
+          <tr><td>🪵 Season</td><td>{{ states('sensor.klimosz_fuel_counter') }} kg pellets · {{ '%.2f' | format(states('sensor.boiler_energy_season') | float(0)) }} kWh</td></tr>
+          <tr><td>💶 Cost</td><td>{{ states('sensor.heating_cost_season') }} € this season</td></tr>
+          </table>
+
+  # Column 1: control and temperatures
+  - type: grid
+    cards:
+      - type: heading
+        heading: Control
+        icon: mdi:tune
+      - type: tile
+        entity: switch.klimosz_burner_enabled
+        name: Burner
+        features:
+          - type: toggle
+        grid_options:
+          columns: 12
+      - type: tile
+        entity: select.klimosz_heating_mode_winter_summer
+        name: Heating mode
+        features:
+          - type: select-options
+        grid_options:
+          columns: 12
+      - type: tile
+        entity: sensor.klimosz_burner_state
+        name: Burner state
+      - type: tile
+        entity: binary_sensor.klimosz_alarm
+        name: Alarm
+      - type: heading
+        heading: Temperatures
+        icon: mdi:thermometer
+      - type: gauge
+        entity: sensor.klimosz_boiler_temperature
+        name: Boiler
+        min: 0
+        max: 90
+        needle: false
+        severity:
+          green: 0
+          yellow: 35
+          red: 70
+        grid_options:
+          columns: 6
+          rows: 3
+      - type: gauge
+        entity: sensor.klimosz_boiler_target_temperature
+        name: Boiler setpoint
+        min: 0
+        max: 90
+        needle: false
+        severity:
+          green: 0
+          yellow: 35
+          red: 70
+        grid_options:
+          columns: 6
+          rows: 3
+      - type: tile
+        entity: sensor.klimosz_co1_temperature
+        name: Circuit 1
+      - type: tile
+        entity: sensor.klimosz_dhw_temperature
+        name: DHW tank
+      - type: tile
+        entity: number.klimosz_temp_setpoint_circuit_1
+        name: Setpoint circuit 1
+        features:
+          - type: numeric-input
+            style: buttons
+      - type: tile
+        entity: number.klimosz_dhw_temp_setpoint
+        name: DHW setpoint
+        features:
+          - type: numeric-input
+            style: buttons
+      - type: heading
+        heading: Weather control (circuit 1)
+        icon: mdi:chart-bell-curve
+      - type: entities
+        entities:
+          - entity: number.klimosz_weather_curve_number_circuit_1
+            name: Weather curve (0 = off)
+          - entity: number.klimosz_shift_circuit_1
+            name: Shift (T room)
+        grid_options:
+          columns: 12
+      # Template helpers: season consumption × current price (a price change recalculates the season)
+      - type: heading
+        heading: Costs this season
+        icon: mdi:cash
+      - type: tile
+        entity: sensor.pellet_cost_season
+        name: Pellets
+      - type: tile
+        entity: sensor.electricity_cost_season
+        name: Electricity
+      - type: tile
+        entity: sensor.heating_cost_season
+        name: Total
+        icon: mdi:cash-multiple
+        grid_options:
+          columns: 12
+      - type: entities
+        entities:
+          - entity: input_number.pellet_price
+            name: Pellet price
+          - entity: input_number.electricity_price
+            name: Electricity price
+        grid_options:
+          columns: 12
+
+  # Column 2: operation and ignition
+  - type: grid
+    cards:
+      - type: heading
+        heading: Operation and ignition
+        icon: mdi:fire
+      - type: gauge
+        entity: sensor.klimosz_fan_output
+        name: Fan
+        grid_options:
+          columns: 6
+      - type: gauge
+        entity: sensor.boiler_plug_power
+        name: Power
+        max: 650
+        needle: true
+        severity:
+          green: 40
+          yellow: 80
+          red: 500
+        grid_options:
+          columns: 6
+      # Raw values (not 5-minute means), so the ~500 W igniter peak is visible
+      # next to the burner state timeline (starting / burning / support).
+      - type: history-graph
+        title: Ignition (24 h)
+        hours_to_show: 24
+        entities:
+          - entity: sensor.klimosz_burner_state
+            name: Burner state
+          - entity: sensor.boiler_plug_power
+            name: Power
+        grid_options:
+          columns: 12
+      - type: sensor
+        entity: sensor.klimosz_outside_temperature
+        name: Outside
+        graph: line
+        detail: 1
+        hours_to_show: 24
+        grid_options:
+          columns: 12
+      - type: statistics-graph
+        title: Ignitions per day
+        entities:
+          - entity: sensor.klimosz_heater_on_off_cycles
+            name: Heater on/off cycles
+        days_to_show: 7
+        period: day
+        chart_type: bar
+        stat_types:
+          - change
+        grid_options:
+          columns: 12
+
+  # Column 3: pellets and burner hours
+  - type: grid
+    cards:
+      - type: heading
+        heading: Pellets and statistics
+        icon: mdi:sack
+      # Daily consumption straight from the season counter (total_increasing statistics)
+      - type: statistics-graph
+        title: Pellets per day (kg)
+        entities:
+          - entity: sensor.klimosz_fuel_counter
+            name: Pellets
+        days_to_show: 7
+        period: day
+        chart_type: bar
+        stat_types:
+          - change
+        grid_options:
+          columns: 12
+      - type: tile
+        entity: sensor.klimosz_fuel_counter
+        name: Pellets this season
+        grid_options:
+          columns: 12
+      # Utility meter helper on the plug's energy sensor, reset at the start of a season
+      - type: tile
+        entity: sensor.boiler_energy_season
+        name: Electricity this season
+        icon: mdi:lightning-bolt
+        grid_options:
+          columns: 12
+      - type: statistics-graph
+        title: Burner hours per day
+        entities:
+          - entity: sensor.klimosz_burner_work_time
+            name: Burner work time
+        days_to_show: 7
+        period: day
+        chart_type: bar
+        stat_types:
+          - change
+        grid_options:
+          columns: 12

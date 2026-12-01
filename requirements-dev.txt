@@ -1,0 +1,7 @@
+# Lokálny vývoj a testy integrácie (nie je potrebné pre Home Assistant)
+requests>=2.32.3,<3
+certifi
+cryptography
+pytest
+ruff
+pyyaml

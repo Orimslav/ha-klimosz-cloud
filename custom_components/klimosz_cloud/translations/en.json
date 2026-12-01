@@ -1,0 +1,182 @@
+{
+  "title": "Klimosz Cloud",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Klimosz Cloud",
+        "description": "Connect through the Klimosz cloud. Use an account with one boiler.",
+        "data": {
+          "username": "Username",
+          "password": "Password",
+          "scan_interval": "Update interval (seconds)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Login was rejected.",
+      "cannot_connect": "Unable to read data: {reason}",
+      "unknown": "Unexpected error: {reason}"
+    },
+    "abort": {
+      "already_configured": "Device is already configured.",
+      "reauth_successful": "Reauthentication successful.",
+      "unique_id_mismatch": "This account returned a different boiler.",
+      "single_instance_allowed": "Only one instance is supported."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Update interval (seconds)",
+          "outside_offset": "Outside temperature offset"
+        },
+        "data_description": {
+          "outside_offset": "Added to the boiler's outside sensor in Home Assistant only; the boiler keeps using its own value."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "boiler_temperature": {
+        "name": "Boiler temperature"
+      },
+      "boiler_target": {
+        "name": "Boiler target temperature"
+      },
+      "dhw_temperature": {
+        "name": "DHW temperature"
+      },
+      "dhw_target": {
+        "name": "DHW target temperature"
+      },
+      "outside_temperature": {
+        "name": "Outside temperature"
+      },
+      "return_temperature": {
+        "name": "Return temperature"
+      },
+      "feeder_temperature": {
+        "name": "Feeder temperature"
+      },
+      "flue_temperature": {
+        "name": "Flue temperature"
+      },
+      "co1_temperature": {
+        "name": "CO1 temperature"
+      },
+      "co1_target": {
+        "name": "CO1 target temperature"
+      },
+      "co2_temperature": {
+        "name": "CO2 temperature"
+      },
+      "co2_target": {
+        "name": "CO2 target temperature"
+      },
+      "burner_state": {
+        "name": "Burner state",
+        "state": {
+          "off": "Off",
+          "starting": "Starting",
+          "stabilizing": "Stabilizing",
+          "work": "Burning",
+          "support": "Support",
+          "economy": "Economy",
+          "stopping": "Extinguishing",
+          "unknown": "Unknown"
+        }
+      },
+      "operating_mode": {
+        "name": "Operating mode",
+        "state": {
+          "summer": "Summer",
+          "autumn": "Autumn",
+          "winter": "Winter",
+          "winter_dhw": "Winter and DHW",
+          "winter_dhw_schedule": "Winter and scheduled DHW",
+          "auto": "Automatic",
+          "unknown": "Unknown"
+        }
+      },
+      "fan_output": {
+        "name": "Fan output"
+      },
+      "feeder_on_time": {
+        "name": "Feeder on time"
+      },
+      "feeder_pause_time": {
+        "name": "Feeder pause time"
+      },
+      "fuel_counter": {
+        "name": "Fuel counter"
+      },
+      "error_bits": {
+        "name": "Error code"
+      },
+      "controller_version": {
+        "name": "Controller version"
+      },
+      "updated_at": {
+        "name": "Last read"
+      },
+      "heater_cycles": {
+        "name": "Heater on/off cycles"
+      },
+      "heater_work_time": {
+        "name": "Heater work time"
+      },
+      "burner_work_time": {
+        "name": "Burner work time"
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Controller connection"
+      },
+      "alarm": {
+        "name": "Alarm"
+      }
+    },
+    "switch": {
+      "burner_enabled": {
+        "name": "Burner enabled"
+      }
+    },
+    "number": {
+      "co1_setpoint": {
+        "name": "Temp. setpoint circuit 1"
+      },
+      "dhw_setpoint": {
+        "name": "DHW temp. setpoint"
+      },
+      "co1_curve": {
+        "name": "Weather curve number: circuit 1"
+      },
+      "co1_shift": {
+        "name": "Shift circuit 1"
+      }
+    },
+    "select": {
+      "heating_mode": {
+        "name": "Heating mode: winter/summer",
+        "state": {
+          "summer": "SUMMER",
+          "autumn": "AUTUMN",
+          "winter": "WINTER",
+          "winter_dhw": "WINTER, DHW prio.",
+          "winter_dhw_schedule": "WINTER, DHW prio. timed",
+          "auto": "AUTO"
+        }
+      }
+    }
+  }
+}

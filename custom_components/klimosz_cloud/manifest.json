@@ -1,0 +1,17 @@
+{
+  "domain": "klimosz_cloud",
+  "name": "Klimosz Cloud",
+  "version": "0.1.9",
+  "config_flow": true,
+  "single_config_entry": true,
+  "documentation": "https://github.com/Orimslav/ha-klimosz-cloud",
+  "issue_tracker": "https://github.com/Orimslav/ha-klimosz-cloud/issues",
+  "codeowners": ["@Orimslav"],
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "requirements": [
+    "requests>=2.32.3,<3",
+    "certifi",
+    "cryptography"
+  ]
+}
